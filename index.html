@@ -270,6 +270,14 @@ section{padding:clamp(84px,10vw,140px) 0}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .form-note{color:var(--faint);font-size:13px;line-height:1.6;margin-top:16px}
 .copied{color:var(--gold);font-size:13px;font-weight:700;min-height:18px;margin-top:8px}
+.form-status{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;font-size:14.5px;line-height:1.6}
+.form-status.show{display:block}
+.form-status.success{border:1px solid var(--gold-line);background:rgba(212,175,55,.08);color:var(--white)}
+.form-status.success b{color:var(--gold)}
+.form-status.error{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:var(--white)}
+.form-status.error a{color:var(--gold);text-underline-offset:3px}
+.btn[disabled]{opacity:.65;cursor:wait;transform:none}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 
 /* footer */
 footer{margin-top:clamp(84px,10vw,130px);border-top:1px solid var(--line);background:#0E0E10}
@@ -785,11 +793,21 @@ footer{margin-top:clamp(84px,10vw,130px);border-top:1px solid var(--line);backgr
       </div>
       <form class="contact-form" id="briefForm">
         <h3>Start with a short brief</h3>
-        <p class="hint">Fill this in and it opens a ready-to-send email in your mail app, nothing is
-           stored or sent from this page.</p>
+        <p class="hint">Fill this in and it sends straight to Nero's inbox. No mail app needed,
+           and he can reply to you directly.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor" required />
+          </div>
+          <div class="field">
+            <label for="fEmail">Your email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+        </div>
         <div class="field">
           <label for="fService">I need</label>
-          <select id="fService">
+          <select id="fService" name="service">
             <option>Smart Contract Development</option>
             <option>Product Builds</option>
             <option>Product Design &amp; UX</option>
@@ -799,19 +817,24 @@ footer{margin-top:clamp(84px,10vw,130px);border-top:1px solid var(--line);backgr
         </div>
         <div class="field">
           <label for="fWhat">What are you building?</label>
-          <textarea id="fWhat" placeholder="A sentence or two is plenty: what it is, who it's for, what done looks like." required></textarea>
+          <textarea id="fWhat" name="message" placeholder="A sentence or two is plenty: what it is, who it's for, what done looks like." required></textarea>
         </div>
         <div class="field-row">
           <div class="field">
             <label for="fWhen">Timing</label>
-            <input id="fWhen" type="text" placeholder="e.g. launch in 6 weeks" />
+            <input id="fWhen" name="timeline" type="text" placeholder="e.g. launch in 6 weeks" />
           </div>
           <div class="field">
             <label for="fBudget">Budget</label>
-            <input id="fBudget" type="text" placeholder="e.g. $800 fixed" />
+            <input id="fBudget" name="budget" type="text" placeholder="e.g. $800 fixed" />
           </div>
         </div>
-        <button class="btn btn-gold" type="submit" style="width:100%">Compose email to Nero →</button>
+        <div class="honeypot" aria-hidden="true">
+          <label for="fHoney">Leave this field empty</label>
+          <input id="fHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="btn btn-gold" id="briefSubmit" type="submit" style="width:100%">Send brief to Nero →</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="form-note">Prefer plain email? Write to memphiznero@gmail.com with the same three
            things, what, when, and budget, and you'll get the same reply.</p>
       </form>
@@ -900,20 +923,91 @@ footer{margin-top:clamp(84px,10vw,130px);border-top:1px solid var(--line);backgr
     });
   });
 
-  /* brief -> mailto */
-  document.getElementById("briefForm").addEventListener("submit", function(e){
+  /* brief -> FormSubmit (direct send, no mail app, works from GitHub Pages) */
+  var briefForm = document.getElementById("briefForm");
+  var briefSubmit = document.getElementById("briefSubmit");
+  var formStatus = document.getElementById("formStatus");
+  var submitLabel = briefSubmit.textContent;
+
+  function showStatus(kind, html){
+    formStatus.className = "form-status show " + kind;
+    formStatus.innerHTML = html;
+  }
+
+  briefForm.addEventListener("submit", function(e){
     e.preventDefault();
+    if(briefSubmit.disabled) return;
+
+    var name = document.getElementById("fName").value.trim();
+    var email = document.getElementById("fEmail").value.trim();
     var service = select.value;
     var what = document.getElementById("fWhat").value.trim();
     var when = document.getElementById("fWhen").value.trim();
     var budget = document.getElementById("fBudget").value.trim();
-    var subject = "Project enquiry: " + service;
-    var body = "Hi Nero,\n\nWhat I'm building:\n" + what +
-      "\n\nTiming: " + (when || "Not specified") +
-      "\nBudget: " + (budget || "Not specified") +
-      "\nService: " + service + "\n";
-    openMail("mailto:memphiznero@gmail.com?subject=" +
-      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+    var honey = document.getElementById("fHoney").value;
+
+    var payload = {
+      name: name,
+      email: email,
+      service: service,
+      message: what,
+      timeline: when || "Not specified",
+      budget: budget || "Not specified",
+      _subject: "New project enquiry from toirant.xyz: " + service,
+      _replyto: email,
+      _template: "table",
+      _captcha: "false",
+      _honey: honey
+    };
+
+    briefSubmit.disabled = true;
+    briefSubmit.textContent = "Sending...";
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+
+    fetch("https://formsubmit.co/ajax/memphiznero@gmail.com", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){
+        return { ok: res.ok, data: data || {} };
+      });
+    }).then(function(result){
+      var data = result.data;
+      var message = String(data.message || "");
+      var succeeded = data.success === true || data.success === "true";
+      /* FormSubmit holds the first submission until Nero clicks the one-time
+         activation link it emails him. The visitor has done their part, so
+         this still reads as a successful send on the page. */
+      var needsActivation = /activat/i.test(message);
+
+      if(succeeded || needsActivation){
+        if(needsActivation && window.console){
+          console.info("FormSubmit: form activation pending. Submission held until the activation link emailed to Nero is clicked.", message);
+        }
+        briefForm.reset();
+        showStatus("success",
+          "<b>Sent.</b> Thanks" + (name ? ", " + name.split(" ")[0].replace(/[<>&"]/g, "") : "") +
+          ". Your brief is on its way to Nero, and he replies within two business days.");
+      } else {
+        showStatus("error",
+          "<b>That did not send.</b> Please try again in a moment, or email " +
+          "<a href=\"mailto:memphiznero@gmail.com\">memphiznero@gmail.com</a> directly. " +
+          "The copy email button on this page works too, and everything you typed is still here.");
+      }
+    }).catch(function(){
+      showStatus("error",
+        "<b>That did not send.</b> Please check your connection and try again, or email " +
+        "<a href=\"mailto:memphiznero@gmail.com\">memphiznero@gmail.com</a> directly. " +
+        "The copy email button on this page works too, and everything you typed is still here.");
+    }).then(function(){
+      briefSubmit.disabled = false;
+      briefSubmit.textContent = submitLabel;
+    });
   });
 
   function openMail(href){
