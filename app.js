@@ -250,7 +250,27 @@
   }
   tick();
   setInterval(tick, 30000);
-  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".year").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+  var footerChoice = new URLSearchParams(window.location.search).get("footer") || "a";
+  document.querySelectorAll("[data-footer]").forEach(function (footer) {
+    footer.hidden = footer.getAttribute("data-footer") !== footerChoice;
+  });
+  var wordmark = document.querySelector(".wordmark");
+  function fitWordmark() {
+    if (!wordmark || wordmark.closest("[hidden]")) return;
+    wordmark.style.display = "inline-block";
+    wordmark.style.width = "auto";
+    wordmark.style.fontSize = "100px";
+    var textWidth = wordmark.getBoundingClientRect().width || 1;
+    wordmark.style.fontSize = (100 * (window.innerWidth / textWidth) * 0.96) + "px";
+    wordmark.style.display = "block";
+    wordmark.style.width = "100%";
+  }
+  fitWordmark();
+  window.addEventListener("resize", fitWordmark);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordmark);
 
   /* Mobile menu */
   var menuBtn = document.getElementById("menuBtn");
@@ -675,8 +695,10 @@
     }
   });
 
-  document.getElementById("toTop").addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  document.querySelectorAll(".to-top").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
   });
 
   function enhanceButtons(root) {

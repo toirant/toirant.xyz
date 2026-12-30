@@ -21,7 +21,7 @@
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
@@ -305,20 +305,88 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap foot">
-      <a class="logo" href="#top" aria-label="Nero, back to top">NERO<span>.</span></a>
+  <footer class="site-footer footer-a" data-footer="a">
+    <div class="wrap footer-bar">
       <nav aria-label="Footer">
         <a href="#work">Work</a>
         <a href="#services">Services</a>
         <a href="#pricing">Pricing</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="https://github.com/toirant" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://x.com/toirant" target="_blank" rel="noopener">X ↗</a>
+        <a href="https://github.com/toirant" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/toirant" target="_blank" rel="noopener">X</a>
       </nav>
-      <button class="btn btn-ghost" id="toTop" type="button">Back to top</button>
-      <div class="meta">Lagos, Nigeria · WAT (UTC+1) · © <span id="year">2026</span> Nero</div>
+      <button class="btn btn-ghost to-top" type="button">Back to top</button>
+    </div>
+    <p class="wordmark" aria-label="NERO">NERO</p>
+    <p class="footer-legal">Lagos, Nigeria · WAT (UTC+1) · © <span class="year">2026</span> Nero</p>
+  </footer>
+
+  <footer class="site-footer footer-b" data-footer="b" hidden>
+    <div class="mascot-stage">
+      <div class="speech">
+        <p>Tell me what you're building.</p>
+      </div>
+      <div class="mascot" aria-hidden="true">
+        <svg viewBox="0 0 280 320" role="img">
+          <ellipse cx="140" cy="292" rx="78" ry="14" fill="rgba(0,0,0,.35)"/>
+          <rect x="78" y="188" width="124" height="92" rx="36" fill="#6E56E4"/>
+          <rect x="108" y="214" width="64" height="28" rx="14" fill="#8B74FF"/>
+          <circle cx="140" cy="228" r="6" fill="#F4F1FF"/>
+          <rect x="132" y="28" width="16" height="28" rx="8" fill="#C9BEFF"/>
+          <circle cx="140" cy="24" r="12" fill="#FFFFFF"/>
+          <rect x="48" y="58" width="184" height="148" rx="52" fill="#F4F1FF"/>
+          <rect x="28" y="104" width="24" height="48" rx="12" fill="#C9BEFF"/>
+          <rect x="228" y="104" width="24" height="48" rx="12" fill="#C9BEFF"/>
+          <circle cx="108" cy="124" r="24" fill="#1A1430"/>
+          <circle cx="172" cy="124" r="24" fill="#1A1430"/>
+          <circle cx="114" cy="118" r="8" fill="#FFFFFF"/>
+          <circle cx="178" cy="118" r="8" fill="#FFFFFF"/>
+          <path d="M108 164c10 14 54 14 64 0" fill="none" stroke="#6E56E4" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="mascot-links">
+        <a href="#contact">Start a project</a>
+        <a href="mailto:memphiznero@gmail.com">memphiznero@gmail.com</a>
+        <a href="https://github.com/toirant" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/toirant" target="_blank" rel="noopener">X</a>
+      </div>
+      <p class="footer-legal">Lagos, Nigeria · WAT (UTC+1) · © <span class="year">2026</span> Nero</p>
+    </div>
+  </footer>
+
+  <footer class="site-footer footer-c" data-footer="c" hidden>
+    <div class="wrap">
+      <div class="close-line">
+        <p class="kicker">Lagos · WAT (UTC+1)</p>
+        <h2>Reviewed. Built. Shipped.</h2>
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h3><span class="col-icon" aria-hidden="true">◎</span> Nero</h3>
+          <p>Freelance builder and product designer in Lagos, Nigeria.</p>
+        </div>
+        <div>
+          <h3><span class="col-icon" aria-hidden="true">▦</span> Site</h3>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+        </div>
+        <div>
+          <h3><span class="col-icon" aria-hidden="true">↗</span> Contact</h3>
+          <a href="mailto:memphiznero@gmail.com">memphiznero@gmail.com</a>
+          <a href="https://github.com/toirant" target="_blank" rel="noopener">GitHub @toirant</a>
+          <a href="https://x.com/toirant" target="_blank" rel="noopener">X @toirant</a>
+        </div>
+        <div>
+          <h3><span class="col-icon" aria-hidden="true">◌</span> Reply</h3>
+          <p>Within two business days.</p>
+          <button class="btn btn-ghost to-top" type="button">Back to top</button>
+        </div>
+      </div>
+      <p class="footer-legal">© <span class="year">2026</span> Nero</p>
     </div>
   </footer>
 
