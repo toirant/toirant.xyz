@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="NERO: Builder &amp; Product Designer, Lagos" />
   <meta name="twitter:description" content="I build products. Then I ship them." />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#0C0C0E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -26,12 +26,14 @@
         var saved = localStorage.getItem("nero-theme");
         if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
       } catch (e) {}
+      document.documentElement.classList.add("js");
     })();
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="site-grid" aria-hidden="true"></div>
+  <div class="site-dots" aria-hidden="true"></div>
+  <div class="loader" id="loader" aria-hidden="true"><div class="loader-count" id="loaderCount">0%</div></div>
 
   <header class="site-header">
     <div class="wrap nav">
@@ -67,23 +69,23 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Builder &amp; product designer</p>
-        <h1>I build products.<span>Then I ship them.</span></h1>
-        <p class="hero-sub">I'm <strong>Nero</strong>, a freelance builder and product designer. Smart contracts and Web3 builds, full product builds, product design, and AI data &amp; evaluation. One person, end to end: scoped in writing, built in the open, delivered on the date we agree.</p>
-        <p class="avail-row">Available for new projects · Lagos, Nigeria · <span class="clock" id="lagosClock">WAT (UTC+1)</span></p>
-        <div class="hero-ctas">
+        <p class="eyebrow hero-in" style="--d:0"><span class="dot" aria-hidden="true"></span> Builder &amp; product designer</p>
+        <h1 class="hero-in" style="--d:1">I build products.<span>Then I ship them.</span></h1>
+        <p class="hero-sub hero-in" style="--d:2">I'm <strong>Nero</strong>, a freelance builder and product designer. Smart contracts and Web3 builds, full product builds, product design, and AI data &amp; evaluation. One person, end to end: scoped in writing, built in the open, delivered on the date we agree.</p>
+        <p class="avail-row hero-in" style="--d:3">Available for new projects · Lagos, Nigeria · <span class="clock" id="lagosClock">WAT (UTC+1)</span></p>
+        <div class="hero-ctas hero-in" style="--d:4">
           <a class="btn btn-primary" href="#work">View selected work</a>
           <a class="btn btn-secondary" href="#contact">Start a project</a>
         </div>
       </div>
 
-      <div class="gallery-shell" id="galleryShell" data-cursor="Drag">
+      <div class="gallery-shell hero-in" id="galleryShell" data-cursor="Drag" style="--d:5">
         <div class="gallery" id="gallery" tabindex="0" role="region" aria-label="Project gallery. Drag, swipe, or use arrow keys to explore."></div>
       </div>
 
       <div class="wrap">
-        <p class="gallery-hint">Drag to explore</p>
-        <div class="stats">
+        <p class="gallery-hint hero-in" style="--d:6">Drag to explore</p>
+        <div class="stats hero-in" style="--d:7">
           <div><b>10</b><span>Selected projects below: AI, product builds, Web3, design &amp; play</span></div>
           <div><b>5 chains</b><span>Base · Sui · BNB Smart Chain · Solana · Arc</span></div>
           <div><b>From $20/hr</b><span>Transparent starting rates, confirmed in a written quote</span></div>
