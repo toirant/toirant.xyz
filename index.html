@@ -22,7 +22,7 @@
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
@@ -307,19 +307,23 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap foot">
-      <a class="logo" href="#top" aria-label="Nero, back to top">NERO<span>.</span></a>
-      <nav aria-label="Footer">
+    <div class="mascot-stage">
+      <div class="speech">
+        <p>Tell me what you're building.</p>
+      </div>
+      <button class="portrait" id="portrait" type="button" aria-label="Nero portrait">
+        <img src="images/avatar-portrait.jpg" alt="Illustrated portrait of Nero in a brown bucket hat" width="420" height="484" />
+      </button>
+      <nav class="mascot-links" aria-label="Footer">
         <a href="#work">Work</a>
         <a href="#services">Services</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="https://github.com/toirant" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://x.com/toirant" target="_blank" rel="noopener">X ↗</a>
+        <a href="#contact">Start a project</a>
+        <a href="mailto:memphiznero@gmail.com">Email</a>
+        <a href="https://github.com/toirant" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/toirant" target="_blank" rel="noopener">X</a>
+        <button class="to-top" type="button">Back to top</button>
       </nav>
-      <button class="btn btn-ghost" id="toTop" type="button">Back to top</button>
-      <div class="meta">Lagos, Nigeria · WAT (UTC+1) · © <span id="year">2026</span> Nero</div>
+      <p class="footer-legal">Lagos, Nigeria · WAT (UTC+1) · © <span class="year">2026</span> Nero</p>
     </div>
   </footer>
 

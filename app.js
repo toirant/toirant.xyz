@@ -250,7 +250,16 @@
   }
   tick();
   setInterval(tick, 30000);
-  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".year").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+  var portrait = document.getElementById("portrait");
+  if (portrait) {
+    portrait.addEventListener("click", function () {
+      portrait.classList.add("is-tapped");
+      window.setTimeout(function () { portrait.classList.remove("is-tapped"); }, 420);
+    });
+  }
 
   /* Mobile menu */
   var menuBtn = document.getElementById("menuBtn");
@@ -675,8 +684,10 @@
     }
   });
 
-  document.getElementById("toTop").addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  document.querySelectorAll(".to-top").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
   });
 
   function enhanceButtons(root) {
