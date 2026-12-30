@@ -9,11 +9,11 @@
   --text-grey: #9a9aa3;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
-  --gold: #d4af37;
-  --gold-text: #d4af37;
-  --gold-ink: #14110a;
-  --gold-soft: rgba(212, 175, 55, 0.14);
-  --focus: #d4af37;
+  --gold: #6e56e4;
+  --gold-text: #8b74ff;
+  --gold-ink: #ffffff;
+  --gold-soft: rgba(139, 116, 255, 0.16);
+  --focus: #8b74ff;
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   --grid: rgba(255, 255, 255, 0.035);
   --overlay: rgba(9, 9, 11, 0.72);
@@ -71,11 +71,11 @@ html[data-theme="light"] {
   --text-grey: #5c5c66;
   --line: rgba(20, 20, 22, 0.1);
   --line-strong: rgba(20, 20, 22, 0.18);
-  --gold: #d4af37;
-  --gold-text: #6f5410;
-  --gold-ink: #14110a;
-  --gold-soft: rgba(111, 84, 16, 0.1);
-  --focus: #6f5410;
+  --gold: #6e56e4;
+  --gold-text: #5b48bd;
+  --gold-ink: #ffffff;
+  --gold-soft: rgba(91, 72, 189, 0.12);
+  --focus: #5b48bd;
   --shadow: 0 20px 50px rgba(20, 20, 22, 0.1);
   --grid: rgba(20, 20, 22, 0.05);
   --overlay: rgba(247, 247, 245, 0.78);
@@ -332,7 +332,7 @@ p {
 }
 
 .btn-primary:hover {
-  background: #e0bf55;
+  background: #634ecd;
 }
 
 .btn-secondary {
