@@ -277,20 +277,28 @@
   var lastX = 0;
   var moved = false;
 
-  projects.forEach(function (project, i) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "gallery-item";
-    btn.setAttribute("data-cursor", "View project");
-    btn.setAttribute("aria-label", project.title);
-    btn.innerHTML = visualMarkup(project);
-    btn.addEventListener("click", function () {
-      if (moved) return;
-      openDetail(project);
+  var galleryProjects = projects.slice();
+  var wayneIndex = galleryProjects.findIndex(function (p) { return p.id === "wayne"; });
+  if (wayneIndex > 0) {
+    galleryProjects = galleryProjects.slice(wayneIndex).concat(galleryProjects.slice(0, wayneIndex));
+  }
+  for (var loop = 0; loop < 2; loop++) {
+    galleryProjects.forEach(function (project) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gallery-item";
+      btn.setAttribute("data-cursor", "View project");
+      btn.setAttribute("aria-label", project.title);
+      btn.galleryProject = project;
+      btn.innerHTML = visualMarkup(project);
+      btn.addEventListener("click", function () {
+        if (moved) return;
+        openDetail(project);
+      });
+      gallery.appendChild(btn);
+      galleryItems.push(btn);
     });
-    gallery.appendChild(btn);
-    galleryItems.push(btn);
-  });
+  }
 
   function wrapDelta(d, n) {
     while (d > n / 2) d -= n;
@@ -298,49 +306,38 @@
     return d;
   }
 
-  function cardScale(d) {
-    var abs = Math.abs(d);
-    if (window.innerWidth <= 720) return abs < 0.55 ? 1 : 0.94;
-    return 0.78 + Math.min(abs, 3.3) * 0.1;
-  }
-
-  function xPosition(d, baseW, gap) {
-    var sign = d >= 0 ? 1 : -1;
-    var remaining = Math.abs(d);
-    var traveled = 0;
-    var x = 0;
-    while (remaining > 0.0001) {
-      var step = Math.min(1, remaining);
-      var mid = traveled + step / 2;
-      var w1 = baseW * cardScale(sign * traveled);
-      var w2 = baseW * cardScale(sign * (traveled + step));
-      x += step * ((w1 + w2) / 2 + gap);
-      traveled += step;
-      remaining -= step;
-    }
-    return sign * x;
-  }
-
   function layoutGallery() {
     var n = galleryItems.length;
-    var mobile = window.innerWidth <= 720;
-    var baseW = galleryItems[0] ? galleryItems[0].offsetWidth : 240;
-    var gap = mobile ? 12 : 16;
+    var vw = window.innerWidth;
+    var cardW = galleryItems[0] ? galleryItems[0].offsetWidth : 280;
+    var gap = vw <= 720 ? 10 : 14;
+    var radius = Math.max(vw * 1.15, 860);
+    var angleStep = 2 * Math.asin(Math.min(0.92, (cardW + gap) / (2 * radius)));
     galleryItems.forEach(function (el, i) {
       var d = wrapDelta(i - offset, n);
       var abs = Math.abs(d);
-      var scale = cardScale(d);
-      var x = xPosition(d, baseW, gap);
-      var y = mobile ? abs * 6 : abs * 4;
-      var rot = mobile ? d * -4 : d * 8;
-      var z = mobile ? 0 : (Math.min(abs, 3.3) - 1.6) * 36;
-      el.style.transform = "translate(-50%, -50%) translate3d(" + x + "px," + y + "px," + z + "px) rotateY(" + rot + "deg) scale(" + scale + ")";
-      el.style.zIndex = String(Math.round(20 + abs * 5));
-      el.style.opacity = abs > 4.4 ? "0" : "1";
-      el.style.pointerEvents = abs > 4.4 ? "none" : "auto";
+      var angle = d * angleStep;
+      var x = Math.sin(angle) * radius;
+      var z = (1 - Math.cos(angle)) * radius;
+      var rot = angle * 180 / Math.PI;
+      var hidden = Math.abs(angle) > 0.92;
+      el.style.transform = "translate(-50%, -50%) translate3d(" + x + "px, 0px, " + z + "px) rotateY(" + (-rot) + "deg)";
+      el.style.zIndex = String(Math.round(20 + abs * 4));
+      el.style.opacity = hidden ? "0" : "1";
+      el.style.pointerEvents = hidden ? "none" : "auto";
+      el.style.visibility = hidden ? "hidden" : "visible";
       el.tabIndex = abs < 0.55 ? 0 : -1;
     });
   }
+
+  Object.defineProperty(gallery, "galleryOffset", {
+    get: function () { return offset; },
+    set: function (value) {
+      offset = Number(value) || 0;
+      velocity = 0;
+      layoutGallery();
+    }
+  });
 
   function nearestIndex() {
     var n = galleryItems.length;
@@ -354,9 +351,6 @@
       offset += velocity;
       velocity *= reduced ? 0 : 0.92;
       if (Math.abs(velocity) < 0.0004) velocity = 0;
-      if (!reduced && !velocity && !gallery.matches(":focus-within")) {
-        offset += 0.0018;
-      }
     }
     layoutGallery();
     requestAnimationFrame(animateGallery);
@@ -398,7 +392,7 @@
       velocity = 0;
     } else if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      openDetail(projects[nearestIndex()]);
+      openDetail(galleryItems[nearestIndex()].galleryProject);
     }
   });
   window.addEventListener("resize", layoutGallery);
@@ -518,7 +512,6 @@
       btn.setAttribute("aria-current", idx === i ? "true" : "false");
     });
     svcDetail.innerHTML =
-      "<p class='kicker'>" + s.sub + "</p>" +
       "<h3 style='font-size:var(--fs-2xl);font-weight:500;letter-spacing:var(--track)'>" + s.title + "</h3>" +
       "<p>" + s.copy + "</p>" +
       "<p class='price'>" + s.price + "<span>" + s.note + "</span></p>" +

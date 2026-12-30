@@ -444,7 +444,7 @@ p {
   position: relative;
   width: 100%;
   margin-top: 0;
-  height: clamp(16.5rem, 28vw, 22rem);
+  height: clamp(15.5rem, 24vw, 19.5rem);
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
@@ -453,8 +453,9 @@ p {
 .gallery {
   position: absolute;
   inset: 0;
-  perspective: 90rem;
+  perspective: 78rem;
   perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
   outline: none;
 }
 
@@ -467,8 +468,9 @@ p {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(13.25rem, 18.5vw, 16.75rem);
-  height: clamp(14.75rem, 20.5vw, 18.75rem);
+  width: clamp(16.5rem, 20vw, 21rem);
+  aspect-ratio: 4 / 3;
+  height: auto;
   border: 0;
   padding: 0;
   background: transparent;
@@ -668,19 +670,24 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6.5%;
+  padding: 6%;
 }
 
-.tone-redbiro { background: #3b1718; }
-.tone-veripact { background: #1b2433; }
-.tone-audit { background: #1a1812; }
-.tone-slowroast { background: #3a2418; }
-.tone-wayne { background: #3a2216; }
-.tone-voiyage { background: #173044; }
-.tone-verileaf { background: #163226; }
-.tone-leadway { background: #10241f; }
-.tone-ardenvale { background: #2c1830; }
-.tone-signaldecay { background: #12141c; }
+.gallery-item .mock,
+.work-tile .mock {
+  width: 88%;
+}
+
+.tone-redbiro { background: #d4655c; }
+.tone-veripact { background: #8eabc4; }
+.tone-audit { background: #5c5648; }
+.tone-slowroast { background: #d4925a; }
+.tone-wayne { background: #d89a45; }
+.tone-voiyage { background: #6aadd0; }
+.tone-verileaf { background: #4eae78; }
+.tone-leadway { background: #3d8f7a; }
+.tone-ardenvale { background: #9a5d96; }
+.tone-signaldecay { background: #3a4678; }
 
 .mock {
   width: 100%;
@@ -868,16 +875,14 @@ html[data-theme="light"] .tile-art.leadway p {
 }
 
 .pin-track {
-  height: 240vh;
+  height: auto;
 }
 
 .pin-sticky {
-  position: sticky;
-  top: var(--header-h);
-  min-height: calc(100vh - var(--header-h));
-  display: flex;
-  align-items: center;
-  padding: var(--s-7) 0;
+  position: static;
+  min-height: 0;
+  display: block;
+  padding: 0;
 }
 
 .pin-card {
@@ -913,6 +918,11 @@ html[data-theme="light"] .tile-art.leadway p {
 
 .svc-item[aria-current="true"] {
   color: var(--text);
+  background: var(--gold-soft);
+  border-radius: var(--r-sm);
+  padding-left: var(--s-3);
+  padding-right: var(--s-3);
+  border-bottom-color: transparent;
 }
 
 .svc-item small {
@@ -1402,16 +1412,16 @@ html.has-cursor .cursor {
   }
 
   .gallery-shell {
-    height: 18.5rem;
+    height: 16.5rem;
   }
 
   .gallery-item {
-    width: min(17.25rem, 74vw);
-    height: min(19.5rem, 84vw);
+    width: min(18.5rem, 78vw);
+    height: auto;
   }
 
   .hero-ctas {
-    margin-bottom: var(--s-4);
+    margin-bottom: var(--s-6);
   }
 
   .section {
