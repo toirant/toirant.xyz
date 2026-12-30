@@ -742,25 +742,29 @@ main {
   height: 3.5rem;
 }
 
+.tile-art,
+.tile-art h3,
+.tile-art.leadway,
+.tile-art.leadway h3 {
+  color: #f7f7f5;
+}
+
 .tile-art h3 {
   font-size: var(--fs-xl);
   font-weight: 500;
   letter-spacing: var(--track);
 }
 
-.tile-art p {
-  color: #d5d5dc;
+.tile-art p,
+.tile-art.leadway p,
+html[data-theme="light"] .tile-art p,
+html[data-theme="light"] .tile-art.leadway p {
+  color: #ececf1;
   font-size: var(--fs-sm);
 }
 
 .tile-art.leadway {
   background: #10241f;
-  color: #f3efe6;
-}
-
-.tile-art.leadway p,
-html[data-theme="light"] .tile-art.leadway p {
-  color: #d5ddd8;
 }
 
 .plan-row {
@@ -770,10 +774,11 @@ html[data-theme="light"] .tile-art.leadway p {
 }
 
 .plan-row span {
-  border: 1px solid rgba(243, 239, 230, 0.18);
+  border: 1px solid rgba(247, 247, 245, 0.28);
   border-radius: var(--r-sm);
   padding: var(--s-3);
   font-size: var(--fs-xs);
+  color: #f7f7f5;
 }
 
 /* Detail panel */
@@ -912,7 +917,7 @@ html[data-theme="light"] .tile-art.leadway p {
   background: none;
   border: 0;
   color: var(--text-muted);
-  padding: var(--s-3) 0;
+  padding: var(--s-3);
   border-bottom: 1px solid var(--line);
 }
 
@@ -920,8 +925,6 @@ html[data-theme="light"] .tile-art.leadway p {
   color: var(--text);
   background: var(--gold-soft);
   border-radius: var(--r-sm);
-  padding-left: var(--s-3);
-  padding-right: var(--s-3);
   border-bottom-color: transparent;
 }
 
