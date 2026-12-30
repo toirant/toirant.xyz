@@ -268,6 +268,13 @@
     wordmark.style.display = "block";
     wordmark.style.width = "100%";
   }
+  var portrait = document.getElementById("portrait");
+  if (portrait) {
+    portrait.addEventListener("click", function () {
+      portrait.classList.add("is-tapped");
+      window.setTimeout(function () { portrait.classList.remove("is-tapped"); }, 420);
+    });
+  }
   fitWordmark();
   window.addEventListener("resize", fitWordmark);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordmark);

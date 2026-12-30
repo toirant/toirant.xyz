@@ -1515,15 +1515,26 @@ html[data-theme="light"] .tile-art.leadway p {
   font-weight: 500;
 }
 
-.mascot {
+.portrait {
   width: min(280px, 68vw);
-  filter: drop-shadow(0 18px 28px rgba(110, 86, 228, 0.28));
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: #fcdccb;
+  box-shadow: 0 18px 40px rgba(110, 86, 228, 0.28);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mascot svg {
+.portrait img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.portrait:hover,
+.portrait.is-tapped {
+  transform: translateY(-8px) rotate(-2deg);
 }
 
 .mascot-links {
