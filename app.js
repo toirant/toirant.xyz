@@ -10,6 +10,7 @@
       title: "RedBiro",
       status: "Live · Chrome web app",
       cats: ["ai", "product"],
+      tone: "redbiro",
       image: "images/redbiro.jpg",
       alt: "Screenshot of RedBiro: mark a whole class of handwritten scripts offline on your laptop, with Rubric, Mark, Review and Re-teach steps",
       copy: "A Chrome web app that marks handwritten tests with Gemini Nano, right on the laptop. A teacher's question becomes one-point checks, a whole class of handwritten scripts is marked on-device, and it builds a class report showing what to re-teach. Student work stays on the device. The cloud only ever sees the rubric and anonymous totals.",
@@ -24,6 +25,7 @@
       title: "VeriPact",
       status: "Live · Base Sepolia testnet",
       cats: ["web3"],
+      tone: "veripact",
       image: "images/veripact.jpg",
       alt: "Screenshot of VeriPact: trust work, not people, with an escrow dashboard showing AI reviewed milestones",
       copy: "AI-powered escrow for freelancers and clients. Smart contracts hold the funds and release USDC milestone by milestone, only when the work is approved, so neither side has to trust the other first. Wallet connect, milestone flow, live on Base Sepolia.",
@@ -38,6 +40,7 @@
       title: "Independent Security Audit",
       status: "Completed · Responsibly disclosed",
       cats: ["web3"],
+      tone: "audit",
       art: "audit",
       copy: "Audited Lorenzo Protocol's TGE and vesting contracts on BNB Smart Chain. 8 issues found, 2 of them high severity, all responsibly disclosed.",
       tags: ["Solidity", "BNB Smart Chain", "Audit"],
@@ -50,6 +53,7 @@
       title: "Slow Roast Coffee Club",
       status: "Live · Demo and live modes",
       cats: ["product"],
+      tone: "slowroast",
       image: "images/slowroast.jpg",
       alt: "Screenshot of Slow Roast Coffee Club: brew a better morning, one fresh roast at a time, with subscription and single bag options beside a photo of coffee being poured",
       copy: "A customizable coffee subscription storefront platform for independent micro-roasters. A subscription builder with grind and cadence options, a single-bag shop with cart, an interactive origin traceability map, a roast matching quiz, brew school guides, and a live brew timer. It ships with switchable demo and live modes: demo for trying it with simulated checkout, live mode for real orders.",
@@ -64,6 +68,7 @@
       title: "Wayne Catering",
       status: "Client · Live",
       cats: ["product", "design"],
+      tone: "wayne",
       image: "images/wayne.jpg",
       alt: "Screenshot of Wayne Catering: weddings, parties and events over a plated Nigerian rice dish",
       copy: "A live client site for a Nigerian catering business: menu browsing, an ordering flow customers can actually finish, and an admin view for the owner.",
@@ -78,6 +83,7 @@
       title: "Voiyage",
       status: "Live · Travel",
       cats: ["product", "design"],
+      tone: "voiyage",
       image: "images/voiyage.jpg",
       alt: "Screenshot of Voiyage: your next adventure awaits, beside a boarding pass card for the Bavarian Alps",
       copy: "A boutique travel agency site built around a boarding pass motif: ticket stub destination cards, real destination imagery, and a boarding pass enquiry form. Newsletter and enquiry backends are wired through Supabase, so every request lands somewhere the agency can act on.",
@@ -92,6 +98,7 @@
       title: "VeriLeaf",
       status: "Hackathon · Brainwave 2026",
       cats: ["web3"],
+      tone: "verileaf",
       image: "images/verileaf.jpg",
       alt: "Screenshot of VeriLeaf: turn environmental actions into verified impact, beside a green globe graphic",
       copy: "An environmental-impact platform on Sui, built for the Brainwave 2026 Hackathon, a waitlist up front, proof-of-impact underneath.",
@@ -106,6 +113,7 @@
       title: "Leadway Health redesign",
       status: "Concept · Figma",
       cats: ["design"],
+      tone: "leadway",
       art: "leadway",
       copy: "A redesign concept for a Nigerian HMO: trust, clarity, and plan comparison a first-time buyer can follow without a phone call. Designed in Figma; a concept, not client work.",
       tags: ["Product design", "Figma", "Healthcare"],
@@ -118,6 +126,7 @@
       title: "Arden Vale Studio",
       status: "Concept · Photography studio",
       cats: ["product", "design"],
+      tone: "ardenvale",
       image: "images/ardenvale.jpg",
       alt: "Screenshot of the Arden Vale Studio concept: portraits with presence, pictures with pulse, on a deep plum background with copper booking buttons",
       copy: "An original editorial photography studio concept in plum and copper: a fanned-photo hero, expandable services with prices, a filterable portfolio with lightbox, testimonials and FAQ, and a booking form with a live 30% deposit calculation. Built as a concept, not client work. The studio name, prices, and photos are placeholders, ready to swap for a real studio.",
@@ -132,6 +141,7 @@
       title: "SIGNAL DECAY",
       status: "Live · Playable in browser",
       cats: ["play"],
+      tone: "signaldecay",
       image: "images/signaldecay.jpg",
       alt: "Screenshot of the SIGNAL DECAY start screen: neon title, story intro, and Transmit, Memory Log and How to Play buttons",
       copy: "A twin-stick arena survivor that runs in the browser: hold the arena, recover the signal, outlast the decay. The newest build here; go play a run.",
@@ -196,10 +206,13 @@
   }
 
   function visualMarkup(project) {
+    var inner;
     if (project.image) {
-      return '<img src="' + project.image + '" alt="' + project.alt.replace(/"/g, "&quot;") + '" />';
+      inner = '<div class="mock"><div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="' + project.image + '" alt="' + project.alt.replace(/"/g, "&quot;") + '" /></div>';
+    } else {
+      inner = artMarkup(project.art);
     }
-    return artMarkup(project.art);
+    return '<div class="cover tone-' + project.tone + '">' + inner + "</div>";
   }
 
   /* Theme */
@@ -209,8 +222,8 @@
     var light = theme === "light";
     themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
     themeBtn.innerHTML = light
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>'
-      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5Z"/></svg>';
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>';
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", light ? "#F7F7F5" : "#09090B");
     try { localStorage.setItem("nero-theme", theme); } catch (e) {}
@@ -285,21 +298,46 @@
     return d;
   }
 
+  function cardScale(d) {
+    var abs = Math.abs(d);
+    if (window.innerWidth <= 720) return abs < 0.55 ? 1 : 0.94;
+    return 0.78 + Math.min(abs, 3.3) * 0.1;
+  }
+
+  function xPosition(d, baseW, gap) {
+    var sign = d >= 0 ? 1 : -1;
+    var remaining = Math.abs(d);
+    var traveled = 0;
+    var x = 0;
+    while (remaining > 0.0001) {
+      var step = Math.min(1, remaining);
+      var mid = traveled + step / 2;
+      var w1 = baseW * cardScale(sign * traveled);
+      var w2 = baseW * cardScale(sign * (traveled + step));
+      x += step * ((w1 + w2) / 2 + gap);
+      traveled += step;
+      remaining -= step;
+    }
+    return sign * x;
+  }
+
   function layoutGallery() {
     var n = galleryItems.length;
-    var cardW = galleryItems[0] ? galleryItems[0].offsetWidth : 240;
-    var spacing = Math.max(cardW * 0.78, Math.min(window.innerWidth * 0.22, 270));
+    var mobile = window.innerWidth <= 720;
+    var baseW = galleryItems[0] ? galleryItems[0].offsetWidth : 240;
+    var gap = mobile ? 12 : 16;
     galleryItems.forEach(function (el, i) {
       var d = wrapDelta(i - offset, n);
       var abs = Math.abs(d);
-      var x = d * spacing;
-      var y = abs * abs * 8;
-      var rot = d * -11;
-      var scale = 1 - Math.min(abs * 0.04, 0.18);
-      el.style.transform = "translate(-50%, -50%) translate(" + x + "px," + y + "px) rotateY(" + rot + "deg) scale(" + scale + ")";
-      el.style.zIndex = String(Math.round(40 - abs * 4));
-      el.style.opacity = abs > 4.2 ? "0" : String(Math.max(0.35, 1 - abs * 0.12));
-      el.style.pointerEvents = abs > 4.2 ? "none" : "auto";
+      var scale = cardScale(d);
+      var x = xPosition(d, baseW, gap);
+      var y = mobile ? abs * 6 : abs * 4;
+      var rot = mobile ? d * -4 : d * 8;
+      var z = mobile ? 0 : (Math.min(abs, 3.3) - 1.6) * 36;
+      el.style.transform = "translate(-50%, -50%) translate3d(" + x + "px," + y + "px," + z + "px) rotateY(" + rot + "deg) scale(" + scale + ")";
+      el.style.zIndex = String(Math.round(20 + abs * 5));
+      el.style.opacity = abs > 4.4 ? "0" : "1";
+      el.style.pointerEvents = abs > 4.4 ? "none" : "auto";
       el.tabIndex = abs < 0.55 ? 0 : -1;
     });
   }
@@ -337,8 +375,8 @@
     if (!dragging) return;
     var dx = e.clientX - dragStartX;
     if (Math.abs(dx) > 6) moved = true;
-    offset = dragStartOffset - dx / 180;
-    velocity = -(e.clientX - lastX) / 180;
+    offset = dragStartOffset - dx / 220;
+    velocity = -(e.clientX - lastX) / 220;
     lastX = e.clientX;
   }
   function onPointerUp() {
@@ -378,10 +416,10 @@
     shown.forEach(function (project) {
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "work-tile";
+      btn.className = "work-card";
       btn.setAttribute("data-cursor", "View project");
-      btn.innerHTML = visualMarkup(project) +
-        '<span class="tile-meta"><span><strong>' + project.title + '</strong><span>' + project.status + '</span></span><span class="go" aria-hidden="true">↗</span></span>';
+      btn.innerHTML = '<span class="work-tile">' + visualMarkup(project) + '</span>' +
+        '<span class="work-caption"><strong>' + project.title + '</strong><span>' + project.status + '</span></span>';
       btn.addEventListener("click", function () { openDetail(project); });
       workGrid.appendChild(btn);
     });
