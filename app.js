@@ -84,8 +84,8 @@
       status: "Live · Travel",
       cats: ["product", "design"],
       tone: "voiyage",
-      image: "images/voiyage.jpg?v=20261231",
-      alt: "Screenshot of Voiyage: your next adventure awaits, beside a boarding pass card for the Bavarian Alps",
+      image: "images/voiyage.jpg?v=20261231b",
+      alt: "Screenshot of Voiyage: Travel, considered, over Neuschwanstein Castle and the Bavarian Alps, with a boarding pass for Port Harcourt to Anywhere",
       copy: "A boutique travel agency site built around a boarding pass motif: ticket stub destination cards, real destination imagery, and a boarding pass enquiry form. Newsletter and enquiry backends are wired through Supabase, so every request lands somewhere the agency can act on.",
       tags: ["Travel", "Supabase", "Product Design"],
       links: [
@@ -99,8 +99,8 @@
       status: "Hackathon · Brainwave 2026",
       cats: ["web3"],
       tone: "verileaf",
-      image: "images/verileaf.jpg?v=20261231",
-      alt: "Screenshot of VeriLeaf: turn environmental actions into verified impact, beside a green globe graphic",
+      image: "images/verileaf.jpg?v=20261231b",
+      alt: "Screenshot of VeriLeaf: Proof, not promises, beside a photo of hands planting a seedling and a Tree Guardian credential card",
       copy: "An environmental-impact platform on Sui, built for the Brainwave 2026 Hackathon, a waitlist up front, proof-of-impact underneath.",
       tags: ["Sui", "Hackathon", "Proof of impact"],
       links: [
@@ -267,6 +267,7 @@
   function setMenu(open) {
     menu.classList.toggle("open", open);
     menu.hidden = !open;
+    document.documentElement.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuBtn.innerHTML = open

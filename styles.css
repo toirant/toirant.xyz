@@ -427,6 +427,9 @@ html.js .reveal.in {
   inset: var(--header-h) 0 0;
   z-index: 39;
   background: var(--bg);
+  color: var(--text);
+  opacity: 1;
+  filter: none;
   padding: var(--s-6) var(--pad);
 }
 
@@ -436,8 +439,9 @@ html.js .reveal.in {
   gap: var(--s-2);
 }
 
-.mobile-menu a {
+.mobile-menu a:not(.btn) {
   text-decoration: none;
+  color: var(--text);
   font-size: var(--fs-2xl);
   font-weight: 500;
   letter-spacing: var(--track);
@@ -448,6 +452,27 @@ html.js .reveal.in {
 .mobile-menu .btn {
   margin-top: var(--s-5);
   align-self: flex-start;
+  width: auto;
+  min-height: var(--btn-h);
+  padding: 0 var(--s-5);
+  border-bottom: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--gold-ink);
+}
+
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+}
+
+html.menu-open .site-header,
+html.menu-open .site-header.is-scrolled {
+  background: var(--bg);
+  border-bottom-color: var(--line);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 /* Buttons */
