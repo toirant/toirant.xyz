@@ -132,7 +132,7 @@
       copy: "An original editorial photography studio concept in plum and copper: a fanned-photo hero, expandable services with prices, a filterable portfolio with lightbox, testimonials and FAQ, and a booking form with a live 30% deposit calculation. Built as a concept, not client work. The studio name, prices, and photos are placeholders, ready to swap for a real studio.",
       tags: ["Website concept", "Booking flow", "Lightbox gallery"],
       links: [
-        { href: "https://ardenvalestudio.netlify.app/", label: "View concept site ↗", primary: true, external: true },
+        { href: "https://arden-vale-studio.pages.dev/", label: "View concept site ↗", primary: true, external: true },
         { href: "#contact", label: "Get a site like this", service: "Product Builds" }
       ]
     },
