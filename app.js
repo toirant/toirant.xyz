@@ -89,7 +89,7 @@
       copy: "A boutique travel agency site built around a boarding pass motif: ticket stub destination cards, real destination imagery, and a boarding pass enquiry form. Newsletter and enquiry backends are wired through Supabase, so every request lands somewhere the agency can act on.",
       tags: ["Travel", "Supabase", "Product Design"],
       links: [
-        { href: "https://voiyage.lovable.app", label: "View live site ↗", primary: true, external: true },
+        { href: "https://voiyage-revamp.pages.dev", label: "View live site ↗", primary: true, external: true },
         { href: "#contact", label: "Get a site like this", service: "Product Builds" }
       ]
     },
@@ -104,7 +104,7 @@
       copy: "An environmental-impact platform on Sui, built for the Brainwave 2026 Hackathon, a waitlist up front, proof-of-impact underneath.",
       tags: ["Sui", "Hackathon", "Proof of impact"],
       links: [
-        { href: "https://verileaf.lovable.app", label: "View live site ↗", primary: true, external: true },
+        { href: "https://verileaf-revamp.pages.dev", label: "View live site ↗", primary: true, external: true },
         { href: "#contact", label: "Build on-chain", service: "Smart Contract Development" }
       ]
     },
